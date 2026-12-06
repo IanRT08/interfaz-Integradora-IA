@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+.mplconfig/
+
+# Node / Vite
+node_modules/
+ui_visualizer/node_modules/
+ui_visualizer/dist/
+*.tsbuildinfo
+
+# Entorno y SO
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# Documentos internos de equipo (no versionados)
+GUIA_EQUIPO.md
