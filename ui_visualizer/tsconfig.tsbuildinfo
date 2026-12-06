@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/benchmarksview.tsx","./src/components/controlpanel.tsx","./src/components/mapcanvas.tsx","./src/components/methodologyview.tsx","./src/components/metricspanel.tsx","./src/components/topbar.tsx"],"version":"5.9.3"}

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #E8E8E3;
+    --bg-panel: #F4F4F0;
+    --border-tech: #C7AD8D;
+    --ink-primary: #3B443C;
+    --ink-light: #E8E8E3;
+    --ink-muted: #6F785B;
+    --block-fill: #C7AD8D;
+    --block-stroke: #888D60;
+    --req-pending: #585E30;
+    --state-open: #C2996C;
+    --state-expanded: #888D60;
+    --state-pruned: #822B57;
+    --state-blocked: #955F41;
+    --state-goal: #A4066A;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #E8E8E3;
+    color: #3B443C;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+.font-tech-sans {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-tech-mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sliders sobrios de laboratorio SIG */
+input[type="range"].gis-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #C7AD8D;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].gis-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  background: #3B443C;
+  border: 1px solid #F4F4F0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+input[type="range"].gis-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  background: #3B443C;
+  border: 1px solid #F4F4F0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* Scrollbar técnica discreta */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E8E8E3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7AD8D;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #888D60;
+}
