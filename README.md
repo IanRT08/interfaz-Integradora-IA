@@ -40,15 +40,15 @@ Cada estado de búsqueda es una tupla $s = (v, d_{\text{in}}, M)$ acompañada de
 * $d_{\text{in}} \in \{\text{N}, \text{E}, \text{S}, \text{O}, \bot\}$: rumbo de llegada ($\bot$ en el estado raíz).
 * $M \in \{0, \dots, 2^k - 1\}$: máscara de bits (`1 << idx`) de los frentes obligatorios ya censados.
 
-Al transitar un arco $e = (v \to u)$ con indicador de censado $\mathbb{I}_{\text{censar}} \in \{0, 1\}$:
+Al transitar un arco $e = (v \to u)$ con indicador de censado $I_{\text{censar}} \in \{0, 1\}$:
 
-$$c(s, e, s') = w_d \cdot d(e) + w_s \cdot t_{\text{serv}}(e)\cdot \mathbb{I}_{\text{censar}} + w_g \cdot \phi_{\text{giro}}(d_{\text{in}}, \theta(e)) + w_r \cdot \rho(e)$$
+$$c(s, e, s') = w_d \cdot d(e) + w_s \cdot t_{\text{serv}}(e)\cdot I_{\text{censar}} + w_g \cdot \phi_{\text{giro}}(d_{\text{in}}, \theta(e)) + w_r \cdot \rho(e)$$
 
 con $\phi_{\text{giro}} = 0$ (recto o $d_{\text{in}} = \bot$), $10.0$ (giro $90^\circ$) y $25.0$ (retorno $180^\circ$). El reloj operativo físico avanza de forma independiente a los pesos:
 
-$$\Delta\tau = \frac{d(e)}{v_{\text{cam}}} + t_{\text{serv}}(e)\cdot \mathbb{I}_{\text{censar}} + t_{\text{cruce}}(d_{\text{in}}, \theta(e)), \qquad \tau(s') \le T_{\max}$$
+$$\Delta\tau = \frac{d(e)}{v_{\text{cam}}} + t_{\text{serv}}(e)\cdot I_{\text{censar}} + t_{\text{cruce}}(d_{\text{in}}, \theta(e)), \qquad \tau(s') \le T_{\max}$$
 
-### Heurística Consistente $h_{\text{INEGI}}(s)$ y Poda por Dominancia
+### Heurística Consistente y Poda por Dominancia
 Sobre el grafo auxiliar no dirigido $G_{\text{und}}$ precalculado con **Floyd-Warshall** $O(|V|^3)$, `AStar_INEGI_Dom` evalúa:
 
 $$h_{\text{INEGI}}(s) = h_{\text{serv}}(M) + h_{\text{conn}}(v, M) + h_{\text{giros}}(d_{\text{in}}, M)$$
@@ -58,8 +58,8 @@ $$h_{\text{INEGI}}(s) = h_{\text{serv}}(M) + h_{\text{conn}}(v, M) + h_{\text{gi
 3. **$h_{\text{giros}}(d_{\text{in}}, M)$:** cota inferior de retornos forzosos en fondos de privada pendientes ($25 \cdot U$) más cambios mínimos de rumbo cardinal ($10 \cdot \max(0, n_{\text{dir}} - U)$).
 
 Además aplica dos mecanismos exactos de reducción de espacio:
-* **Dominancia por subconjuntos en cubetas `(v, d_in)` (`OpenDom` / `ClosedDom`):** $s_1 \preceq s_2 \iff (M_1 \ \& \ M_2) = M_2 \land g_1 \le g_2 \land \tau_1 \le \tau_2$, con invalidación perezosa (`obsolete`) en el `MinHeap`.
-* **Poda temprana temporal:** descarta estados con $\tau' + \tau_{\text{lb\_rest}}(s') > T_{\max}$.
+* **Dominancia por subconjuntos en cubetas `(v, d_in)` (`OpenDom` / `ClosedDom`):** un estado $s_1$ domina a $s_2$ ($s_1 \preceq s_2$) si y solo si `(M1 & M2) == M2` ($M_2 \subseteq M_1$), $g_1 \le g_2$ y $\tau_1 \le \tau_2$, con invalidación perezosa (`obsolete`) en el `MinHeap`.
+* **Poda temprana temporal:** descarta estados con $\tau' + \tau_{\text{lb,rest}}(s') > T_{\max}$.
 
 ### Algoritmos Comparados Bajo la Misma Interfaz
 | Identificador | Función de Evaluación | Dominancia | Optimalidad |
@@ -67,7 +67,7 @@ Además aplica dos mecanismos exactos de reducción de espacio:
 | `ucs` | $f(n) = g(n)$ | Exacta en $(v, d_{\text{in}}, M)$ | Sí |
 | `greedy` | $f(n) = h_{\text{INEGI}}(n)$ (desempate por $g$) | Exacta en $(v, d_{\text{in}}, M)$ | No |
 | `astar_base` | $f(n) = g(n) + h_{\text{serv}}(M)$ | Exacta en $(v, d_{\text{in}}, M)$ | Sí |
-| `astar_inegi_dom` | $f(n) = g(n) + h_{\text{INEGI}}(n)$ | Subconjuntos en $(v, d_{\text{in}})$ + $\tau_{\text{lb\_rest}}$ | **Sí** |
+| `astar_inegi_dom` | $f(n) = g(n) + h_{\text{INEGI}}(n)$ | Subconjuntos en $(v, d_{\text{in}})$ + $\tau_{\text{lb,rest}}$ | **Sí** |
 
 ---
 
